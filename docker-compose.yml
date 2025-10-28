@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  djangoservice:
+    container_name: SNIPER_Django
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+      - ./media:/app/media
+      - ./static:/app/static
+      - ./secrets:/app/secrets  # ← أضف هذا السطر
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/secrets/google_vision_key.json
+    restart: always
+
+  redis:
+    container_name: SNIPER_Redis
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
+    restart: always
+
+  celery:
+    container_name: SNIPER_Celery
+    build: .
+    command: celery -A project worker -l INFO --pool=solo
+    volumes:
+      - .:/app
+      - ./media:/app/media
+      - ./static:/app/static
+      - ./secrets:/app/secrets  # ← وأضف هذا السطر هنا كمان
+    depends_on:
+      - djangoservice
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/secrets/google_vision_key.json
+    restart: always

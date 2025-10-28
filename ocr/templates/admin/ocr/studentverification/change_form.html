@@ -1,0 +1,16 @@
+<!-- ocr/templates/admin/ocr/studentverification/change_form.html -->
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+    {{ block.super }}
+    {% if show_save_and_accept %}
+        <div class="submit-row">
+            <input type="submit" value="✅ قبول الطلب" class="default" name="_accept">
+        </div>
+    {% endif %}
+    {% if show_save_and_reject %}
+        <div class="submit-row">
+            <input type="submit" value="❌ رفض الطلب" class="default" name="_reject">
+        </div>
+    {% endif %}
+{% endblock %}

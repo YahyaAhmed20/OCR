@@ -1,0 +1,111 @@
+<!-- templates/ocr/upload_card.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>✅ رفع بطاقتك للتحقق</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .upload-section {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .example {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h2>📸 رفع بطاقتك للتحقق من الهوية</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- 1. صورة الوجه الأمامي للبطاقة -->
+            <div class="upload-section">
+                <label>🖼️ 1. صورة الوجه الأمامي للبطاقة:</label>
+                <input type="file" name="front_image" accept="image/*" required>
+                <div class="note">يجب أن تكون واضحة وتحتوي على الاسم ورقم البطاقة وتاريخ الانتهاء.</div>
+                <div class="example">مثال: البطاقة موجهة للأمام، بدون ظلال أو انعكاسات.</div>
+            </div>
+
+            <!-- 2. صورة ظهر البطاقة -->
+            <div class="upload-section">
+                <label>🖼️ 2. صورة ظهر البطاقة:</label>
+                <input type="file" name="back_image" accept="image/*" required>
+                <div class="note">يجب أن تحتوي على الشعار الرسمي أو البَاركود.</div>
+                <div class="example">مثال: البطاقة موجهة للخلف، واضحة، دون طي أو كسر.</div>
+            </div>
+
+            <!-- 3. صورة سيلفي مع البطاقة -->
+            <div class="upload-section">
+                <label>👤 3. صورة سيلفي مع البطاقة:</label>
+                <input type="file" name="selfie_image" accept="image/*" required>
+                <div class="note">يجب أن تظهر وجهك واضحًا مع البطاقة في يدك.</div>
+                <div class="example">مثال: تنظر للكاميرا، والبطاقة واضحة أمامك، واسمك مكتوب عليها.</div>
+            </div>
+
+            <button type="submit">📤 رفع جميع الصور</button>
+        </form>
+
+    </div>
+</body>
+</html>
